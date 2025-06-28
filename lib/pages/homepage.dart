@@ -102,22 +102,27 @@ class _HomepageState extends State<Homepage> {
                               lg: 3,
                               xs: 6,
                               md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                height: 80,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(CupertinoIcons.calendar_today, color: AppColors.iconcolor,size: 35,),
-                                    SizedBox(width: 14,),
-                                    Text("MLA \nCalendar", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
-                                  ],
+                              child: InkWell(
+                                onTap: () {
+                                  Navigator.pushNamed(context, "/mla_calendar");
+                                },
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                  height: 80,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(CupertinoIcons.calendar_today, color: AppColors.iconcolor,size: 35,),
+                                      SizedBox(width: 14,),
+                                      Text("MLA \nCalendar", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),

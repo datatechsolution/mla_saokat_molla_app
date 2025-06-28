@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mla/constants/colors.dart';
 import 'package:mla/pages/dashboard.dart';
+import 'package:mla/pages/loginpage.dart';
+import 'package:mla/pages/mla_calendarpage.dart';
 import 'package:mla/splash.dart';
 
 void main() {
@@ -19,7 +21,12 @@ class MyApp extends StatelessWidget {
         appBarTheme: AppBarTheme( backgroundColor: AppColors.appbarcolor),
         
       ),
-      home:  Dashboard(),
+      initialRoute: "/login",
+      routes: {
+        '/': (context) => Dashboard(),
+        '/mla_calendar': (context) => MlaCalendarpage(),
+        '/login': (context) => LoginPage(),
+      },
     );
   }
 }

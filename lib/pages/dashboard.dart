@@ -19,7 +19,7 @@ class _DashboardState extends State<Dashboard> {
     TaskPage(),
     ComplaintPage(),
     ConnectPage(),
-    FeedPage()
+    // FeedPage()
     ];
   var _currentindex =0;
   @override
@@ -42,7 +42,7 @@ class _DashboardState extends State<Dashboard> {
           BottomNavigationBarItem(icon: Icon(Icons.checklist), label: "Task"),
           BottomNavigationBarItem(icon: Icon(Icons.loupe_rounded), label: "Complain"),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: "Connect"),
-          BottomNavigationBarItem(icon: Icon(Icons.feed), label: "Feed"),
+          // BottomNavigationBarItem(icon: Icon(Icons.feed), label: "Feed"),
         ],
         currentIndex: _currentindex,
         onTap: (value) => setState(() {
