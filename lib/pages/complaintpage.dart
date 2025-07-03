@@ -41,7 +41,6 @@ class _ComplaintPageState extends State<ComplaintPage> {
     if (!mounted) return;
 
     if (isLoggedIn) {
-      Navigator.pushReplacementNamed(context, '/');
     } else {
       Navigator.pushReplacementNamed(context, '/login');
     }

@@ -92,7 +92,7 @@ class _EventPreviewPageState extends State<EventPreviewPage> {
             const SizedBox(height: 16),
             Text(
               widget.item.caption,
-              textAlign: TextAlign.center,
+              textAlign: TextAlign.start,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
           ],

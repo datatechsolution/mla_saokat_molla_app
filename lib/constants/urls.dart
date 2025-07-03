@@ -18,4 +18,11 @@ class Appurls {
   static const String getbooths = "https://saokatmolla.pythonanywhere.com/api/accounts/booths/";
   static const String addbeneficery = "https://saokatmolla.pythonanywhere.com/api/accounts/submit-beneficiary/";
   static const String check_add_benficiary = "https://saokatmolla.pythonanywhere.com/api/accounts/check-add-beneficiary-access/";
+
+
+  static const String getbidhansabha = "https://saokatmolla.pythonanywhere.com/api/report/bidhansabhas/";
+  static const String getblockmembers = "https://saokatmolla.pythonanywhere.com/api/report/blocks/?bidhansabha=";
+  static const String getanchals = "https://saokatmolla.pythonanywhere.com/api/report/anchals/?block=";
+  static const String getbooth = "https://saokatmolla.pythonanywhere.com/api/report/booths/?anchal=";
+  static const String getmembers = "https://saokatmolla.pythonanywhere.com/api/accounts/check-add-beneficiary-access/";
 }

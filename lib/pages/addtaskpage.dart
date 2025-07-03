@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
+import 'package:lottie/lottie.dart';
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -103,37 +104,55 @@ class _AddTaskPageState extends State<AddTaskPage> {
 
   void openFamilyDialog() {
     final nameController = TextEditingController();
+    final ageController = TextEditingController();
+    final aadharController = TextEditingController();
     String relation = 'Father';
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       builder: (_) => Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(controller: nameController, decoration: const InputDecoration(labelText: 'Family Member Name')),
-            DropdownButton<String>(
-              value: relation,
-              items: ['Father', 'Mother', 'Spouse', 'Son', 'Daughter'].map((r) => DropdownMenuItem(value: r, child: Text(r))).toList(),
-              onChanged: (val) => setState(() => relation = val!),
-            ),
-            const SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                if (nameController.text.trim().isNotEmpty) {
-                  setState(() => familyMembers.add({'name': nameController.text.trim()}));
-                  // setState(() => familyMembers.add({'name': nameController.text.trim(), 'relation': relation}));
-                  Navigator.pop(context);
-                }
-              },
-              child: const Text("Add"),
-            )
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(controller: nameController, decoration: const InputDecoration(labelText: 'Name',border: OutlineInputBorder())),
+              SizedBox(height: 8,),
+              TextField(controller: ageController, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Age', border: OutlineInputBorder())),
+              SizedBox(height: 8,),
+              TextField(controller: aadharController, decoration: const InputDecoration(labelText: 'Aadhar No',border: OutlineInputBorder())),
+              SizedBox(height: 8,),
+              DropdownButtonFormField<String>(
+                value: relation,
+                decoration: const InputDecoration(labelText: 'Relation',border: OutlineInputBorder()),
+                items: ['Father', 'Mother', 'Spouse', 'Son', 'Daughter']
+                    .map((r) => DropdownMenuItem(value: r, child: Text(r)))
+                    .toList(),
+                onChanged: (val) => setState(() => relation = val!),
+              ),
+              const SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: () {
+                  if (nameController.text.trim().isNotEmpty) {
+                    setState(() => familyMembers.add({
+                          'name': nameController.text.trim(),
+                          'age': (int.tryParse(ageController.text.trim()) ?? 0).toString(),
+                          'relation': relation,
+                          'aadhar': aadharController.text.trim(),
+                        }));
+                    Navigator.pop(context);
+                  }
+                },
+                child: const Text("Add"),
+              )
+            ],
+          ),
         ),
       ),
     );
   }
+
 
   Future<void> submitForm() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
@@ -313,7 +332,12 @@ class _AddTaskPageState extends State<AddTaskPage> {
           if (isSubmitting)
             Container(
               color: Colors.black45,
-              child: const Center(child: CircularProgressIndicator()),
+              child:  Center(child: Lottie.asset(
+                    'assets/animation/load.json',
+                    width: 200,
+                    height: 200,
+                    repeat: true,
+                  ),),
             ),
         ],
       ),

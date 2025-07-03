@@ -71,9 +71,7 @@ class _HomepageState extends State<Homepage> {
                   searchBar: StandardSearchBar(),
                    suggestions: StandardSuggestions(
                       suggestions: [
-                        StandardSuggestion(text: 'Suggestion 1'),
-                        StandardSuggestion(text: 'Suggestion 2'),
-                        StandardSuggestion(text: 'Suggestion 3'),
+                        
                       ],
                     )),
       

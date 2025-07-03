@@ -79,15 +79,24 @@ class _TaskPageState extends State<TaskPage> {
         child: Text("No Task yet."),
       ):ListView(
         children: [
-          ListTile(
-            title: Text("Add Beneficiary"),
-            leading: Icon(Icons.person_add),
-            subtitle: Text(""),
-            onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) {
-                return AddTaskPage();
-              },));
-            },
+          SizedBox(height: 8,),
+          Container(
+            padding: EdgeInsets.all(8),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: ListTile(
+                
+                tileColor: Colors.blueAccent,
+                title: Text("Add Beneficiary"),
+                leading: Icon(Icons.person_add),
+                subtitle: Text(""),
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) {
+                    return AddTaskPage();
+                  },));
+                },
+              ),
+            ),
           )
         ],
 

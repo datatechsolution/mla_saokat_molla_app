@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:mla/utils/logincheck.dart';
 
 class SplashPage extends StatefulWidget {
@@ -29,14 +30,21 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return  Scaffold(
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            FlutterLogo(size: 100),
+            Image.asset(
+                              "assets/images/saokat.png",
+                               height: MediaQuery.of(context).size.height/5.2,),
             SizedBox(height: 20),
-            CircularProgressIndicator(),
+            Lottie.asset(
+                    'assets/animation/load.json',
+                    width: 200,
+                    height: 200,
+                    repeat: true,
+                  ),
             SizedBox(height: 12),
             Text(
               "Checking login status...",

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:mla/constants/urls.dart';
 import 'package:mla/models/complaints.dart';
 import 'package:mla/pages/complaintdetailedpage.dart';
@@ -23,7 +24,6 @@ class _IssueTrackerPageState extends State<IssueTrackerPage> {
     if (!mounted) return;
 
     if (isLoggedIn) {
-      Navigator.pushReplacementNamed(context, '/');
     } else {
       Navigator.pushReplacementNamed(context, '/login');
     }
@@ -86,7 +86,12 @@ class _IssueTrackerPageState extends State<IssueTrackerPage> {
         centerTitle: true,
       ),
       body: isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ?  Center(child: Lottie.asset(
+                    'assets/animation/load.json',
+                    width: 200,
+                    height: 200,
+                    repeat: true,
+                  ))
           : ListView.builder(
               itemCount: complaints.length,
               itemBuilder: (context, index) {

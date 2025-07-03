@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:mla/models/events.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -40,7 +41,12 @@ class _MlaCalendarpageState extends State<MlaCalendarpage> {
     return Scaffold(
       appBar: AppBar(title: const Text('MLA Events Calendar')),
       body: isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ?  Center(child: Lottie.asset(
+                    'assets/animation/load.json',
+                    width: 200,
+                    height: 200,
+                    repeat: true,
+                  ))
           : ListView.builder(
               padding: const EdgeInsets.all(12),
               itemCount: events.length,
