@@ -4,6 +4,7 @@ import 'package:mla/pages/complaintpage.dart';
 import 'package:mla/pages/connectpage.dart';
 import 'package:mla/pages/feedpage.dart';
 import 'package:mla/pages/homepage.dart';
+import 'package:mla/pages/profilepage.dart';
 import 'package:mla/pages/taskpage.dart';
 
 class Dashboard extends StatefulWidget {
@@ -19,6 +20,7 @@ class _DashboardState extends State<Dashboard> {
     TaskPage(),
     ComplaintPage(),
     ConnectPage(),
+    ProfilePage()
     // FeedPage()
     ];
   var _currentindex =0;
@@ -41,7 +43,8 @@ class _DashboardState extends State<Dashboard> {
           BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
           BottomNavigationBarItem(icon: Icon(Icons.checklist), label: "Task"),
           BottomNavigationBarItem(icon: Icon(Icons.loupe_rounded), label: "Complain"),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Connect"),
+          BottomNavigationBarItem(icon: Icon(Icons.chat), label: "Connect"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "profile"),
           // BottomNavigationBarItem(icon: Icon(Icons.feed), label: "Feed"),
         ],
         currentIndex: _currentindex,

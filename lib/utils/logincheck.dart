@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:mla/constants/urls.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<bool> checkTokens() async {
@@ -13,7 +14,7 @@ Future<bool> checkTokens() async {
 
   // Step 1: Try to validate access token
   final profileResponse = await http.get(
-    Uri.parse('http://localhost:8000/api/profile/'), // your protected endpoint
+    Uri.parse(Appurls.profileurl), // your protected endpoint
     headers: {
       'Authorization': 'Bearer $accessToken',
     },
@@ -25,7 +26,7 @@ Future<bool> checkTokens() async {
   } else if (profileResponse.statusCode == 401) {
     // Access token invalid or expired, try refresh
     final refreshResponse = await http.post(
-      Uri.parse('http://localhost:8000/api/token/refresh/'),
+      Uri.parse(Appurls.refreshtokenurl),
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode({'refresh': refreshToken}),
     );

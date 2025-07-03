@@ -1,3 +1,6 @@
+import 'package:mla/constants/urls.dart';
+import 'package:mla/utils/logincheck.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:date_field/date_field.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -26,6 +29,24 @@ class _ComplaintPageState extends State<ComplaintPage> {
   String selectedUserType = 'Local Resident';
   bool _isSubmitting = false;
 
+  @override
+  void initState() {
+    super.initState();
+    _checkLogin();
+  }
+  
+  Future<void> _checkLogin() async {
+    bool isLoggedIn = await checkTokens();
+
+    if (!mounted) return;
+
+    if (isLoggedIn) {
+      Navigator.pushReplacementNamed(context, '/');
+    } else {
+      Navigator.pushReplacementNamed(context, '/login');
+    }
+  }
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -197,47 +218,65 @@ class _ComplaintPageState extends State<ComplaintPage> {
     setState(() => _isSubmitting = true);
 
     try {
-      var uri = Uri.parse('https://saokatmolla.pythonanywhere.com/api/submit-complaint/');
-      var request = http.MultipartRequest('POST', uri);
+    // ✅ Load access token from SharedPreferences
+    final prefs = await SharedPreferences.getInstance();
+    final accessToken = prefs.getString('access_token');
 
-      request.fields['issue_date'] = selectedDate != null
-          ? "${selectedDate!.year.toString().padLeft(4, '0')}-${selectedDate!.month.toString().padLeft(2, '0')}-${selectedDate!.day.toString().padLeft(2, '0')}"
-          : '';
-      request.fields['issue_place'] = placeController.text.trim();
-      request.fields['phone'] = phoneController.text.trim();
-      request.fields['issue_type'] = selectedIssueType;
-      request.fields['description'] = descriptionController.text.trim();
-      request.fields['user_type'] = selectedUserType;
+    if (accessToken == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Not authenticated")),
+      );
+      setState(() => _isSubmitting = false);
+      return;
+    }
 
-      for (var image in selectedImages ?? []) {
-        request.files.add(await http.MultipartFile.fromPath(
-          'images', image.path,
-          contentType: MediaType('image', 'jpeg'),
-        ));
-      }
+    var uri = Uri.parse(Appurls.complaintsurl);
+    var request = http.MultipartRequest('POST', uri);
 
-      var response = await request.send();
+    // ✅ Add Authorization header
+    request.headers['Authorization'] = 'Bearer $accessToken';
 
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Complaint submitted successfully")),
-        );
-        _formKey.currentState?.reset();
-        placeController.clear();
-        phoneController.clear();
-        descriptionController.clear();
-        setState(() {
-          selectedImages = [];
-          selectedIssueType = 'Request';
-          selectedUserType = 'Local Resident';
-          selectedDate = DateTime.now();
-        });
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Submission failed (${response.statusCode})")),
-        );
-      }
-    } catch (e) {
+    // 📦 Add form fields
+    request.fields['issue_date'] = selectedDate != null
+        ? "${selectedDate!.year.toString().padLeft(4, '0')}-${selectedDate!.month.toString().padLeft(2, '0')}-${selectedDate!.day.toString().padLeft(2, '0')}"
+        : '';
+    request.fields['issue_place'] = placeController.text.trim();
+    request.fields['phone'] = phoneController.text.trim();
+    request.fields['issue_type'] = selectedIssueType;
+    request.fields['description'] = descriptionController.text.trim();
+    request.fields['user_type'] = selectedUserType;
+
+    // 📸 Add image files
+    for (var image in selectedImages ?? []) {
+      request.files.add(await http.MultipartFile.fromPath(
+        'images', image.path,
+        contentType: MediaType('image', 'jpeg'),
+      ));
+    }
+
+    var response = await request.send();
+
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Complaint submitted successfully")),
+      );
+      _formKey.currentState?.reset();
+      placeController.clear();
+      phoneController.clear();
+      descriptionController.clear();
+      setState(() {
+        selectedImages = [];
+        selectedIssueType = 'Request';
+        selectedUserType = 'Local Resident';
+        selectedDate = DateTime.now();
+      });
+    } else {
+      final respStr = await response.stream.bytesToString();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Submission failed (${response.statusCode}): $respStr")),
+      );
+    }
+  }  catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text("Error: $e")),
       );

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:mla/utils/customfun.dart';
 
 class ConnectPage extends StatefulWidget {
   const ConnectPage({super.key});
@@ -66,6 +67,9 @@ class _ConnectPageState extends State<ConnectPage> {
                               ),
                               SizedBox(height: 20,),
                               InkWell(
+                                onTap: () {
+                                   openWhatsApp(message: "Hello");
+                                },
                                 child: Container(
                                   width: MediaQuery.of(context).size.width,
                                   decoration: BoxDecoration(

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:mla/utils/profilecheck.dart';
 import 'package:responsive_grid/responsive_grid.dart';
 import 'package:standard_searchbar/new/standard_search_anchor.dart';
 import 'package:standard_searchbar/new/standard_suggestion.dart';
@@ -16,11 +17,50 @@ class Homepage extends StatefulWidget {
 }
 
 class _HomepageState extends State<Homepage> {
+  String getGreeting() {
+      final hour = DateTime.now().hour;
+
+      if (hour < 12) {
+        return 'Good Morning';
+      } else if (hour < 17) {
+        return 'Good Afternoon';
+      } else {
+        return 'Good Evening';
+      }
+    }
+  var name ="";
+  
+  Future<void> loadProfile() async {
+  final profile = await getUserProfile();
+  if (profile != null) {
+    setState(() {
+      name = profile['full_name'];
+    });
+  }
+}
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    loadProfile();
+
+
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Good Morning"),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(getGreeting()),
+            name !=""?Text("  "+name, textScaleFactor: 0.8,style: TextStyle(color: Colors.blueGrey),):Container()
+          ],
+        ),
+        
+        automaticallyImplyLeading: false,
       
       ),
       body: SingleChildScrollView(
@@ -67,8 +107,10 @@ class _HomepageState extends State<Homepage> {
                                 ),
                                 SizedBox(height: 10,),
                                 ElevatedButton(
-                                  onPressed: (){},
-                                  child: Text("Get Started"),
+                                  onPressed: (){
+                                    Navigator.pushNamed(context, "/aboutmla");
+                                  },
+                                  child: Text("Know your MLA"),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Colors.amberAccent,
                                     foregroundColor: Colors.black
@@ -130,45 +172,25 @@ class _HomepageState extends State<Homepage> {
                               lg: 3,
                               xs: 6,
                               md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                height: 80,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(FontAwesomeIcons.message, color: AppColors.iconcolor,size: 35,),
-                                    SizedBox(width: 14,),
-                                    Text("Chat with\nMLA Office", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
-                                  ],
-                                ),
-                              ),
-                            ),
-                            ResponsiveGridCol(
-                              lg: 3,
-                              xs: 6,
-                              md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                height: 80,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(CupertinoIcons.exclamationmark_circle, color: AppColors.iconcolor,size: 35,),
-                                    SizedBox(width: 14,),
-                                    Text("Record \nComplaint", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
-                                  ],
+                              child: InkWell(
+                                onTap: () => Navigator.pushNamed(context, "/chatpage"),
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                  height: 80,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(FontAwesomeIcons.message, color: AppColors.iconcolor,size: 35,),
+                                      SizedBox(width: 14,),
+                                      Text("Chat with\nMLA Office", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -176,22 +198,51 @@ class _HomepageState extends State<Homepage> {
                               lg: 3,
                               xs: 6,
                               md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                height: 80,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
+                              child: InkWell(
+                                onTap: () => Navigator.pushNamed(context, "/complaintpage"),
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                  height: 80,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(CupertinoIcons.exclamationmark_circle, color: AppColors.iconcolor,size: 35,),
+                                      SizedBox(width: 14,),
+                                      Text("Record \nComplaint", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
+                                    ],
+                                  ),
                                 ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(CupertinoIcons.doc_plaintext, color: AppColors.iconcolor,size: 35,),
-                                    SizedBox(width: 14,),
-                                    Text("Issue\nTracker", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
-                                  ],
+                              ),
+                            ),
+                            ResponsiveGridCol(
+                              lg: 3,
+                              xs: 6,
+                              md: 4,
+                              child: InkWell(
+                                onTap: () => Navigator.pushNamed(context, "/issuetracker"),
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                  height: 80,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(CupertinoIcons.doc_plaintext, color: AppColors.iconcolor,size: 35,),
+                                      SizedBox(width: 14,),
+                                      Text("Issue\nTracker", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -199,58 +250,32 @@ class _HomepageState extends State<Homepage> {
                               lg: 3,
                               xs: 3,
                               md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                
-                                height: 100,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
-                                ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(FontAwesomeIcons.image, color: AppColors.iconcolor,size: 32,),
-                                    SizedBox(height: 6,),
-                                    Text("Your Area\nGallery", 
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.bold,
-                                      
-                                      ), textScaleFactor: 1.0,)
-                                  ],
-                                ),
-                              ),
-                            ),
-                            ResponsiveGridCol(
-                              lg: 3,
-                              xs: 3,
-                              md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                height: 100,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
-                                ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(FontAwesomeIcons.video, color: AppColors.iconcolor,size: 32,),
-                                    SizedBox(height: 6,),
-                                    Text("Voice of \nPeople", 
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.bold,
-                                      
-                                      ), )
-                                  ],
+                              child: InkWell(
+                                onTap: () => Navigator.pushNamed(context, "/areagallary"),
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                  
+                                  height: 100,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(FontAwesomeIcons.image, color: AppColors.iconcolor,size: 32,),
+                                      SizedBox(height: 6,),
+                                      Text("Your Area\nGallery", 
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                        
+                                        ), textScaleFactor: 1.0,)
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -258,28 +283,63 @@ class _HomepageState extends State<Homepage> {
                               lg: 3,
                               xs: 3,
                               md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 3, vertical: 4),
-                                height: 100,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
+                              child: InkWell(
+                                onTap: () => Navigator.pushNamed(context, "/peoplevoice"),
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                  height: 100,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(FontAwesomeIcons.video, color: AppColors.iconcolor,size: 32,),
+                                      SizedBox(height: 6,),
+                                      Text("Voice of \nPeople", 
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                        
+                                        ), )
+                                    ],
+                                  ),
                                 ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(FontAwesomeIcons.rss, color: AppColors.iconcolor,size: 32,),
-                                    SizedBox(height: 6,),
-                                    Text("Constituency\nNews Feed", 
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.bold,
-                                      
-                                      ), )
-                                  ],
+                              ),
+                            ),
+                            ResponsiveGridCol(
+                              lg: 3,
+                              xs: 3,
+                              md: 4,
+                              child: InkWell(
+                                onTap: () => Navigator.pushNamed(context, "/feedpage"),
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 3, vertical: 4),
+                                  height: 100,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(FontAwesomeIcons.rss, color: AppColors.iconcolor,size: 32,),
+                                      SizedBox(height: 6,),
+                                      Text("Constituency\nNews Feed", 
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                        
+                                        ), )
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -288,51 +348,31 @@ class _HomepageState extends State<Homepage> {
                               lg: 3,
                               xs: 3,
                               md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                height: 100,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
-                                ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(FontAwesomeIcons.bullhorn, color: AppColors.iconcolor,size: 32,),
-                                    SizedBox(height: 6,),
-                                    Text("Events & \nAnnounces", 
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.bold,
-                                      
-                                      ), )
-                                  ],
-                                ),
-                              ),
-                            ),
-                            ResponsiveGridCol(
-                              lg: 3,
-                              xs: 6,
-                              md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                height: 80,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(FontAwesomeIcons.chartColumn, color: AppColors.iconcolor,size: 35,),
-                                    SizedBox(width: 14,),
-                                    Text("Development\nDashboard", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
-                                  ],
+                              child: InkWell(
+                                onTap: () => Navigator.pushNamed(context, "/announcementpage"),
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                  height: 100,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(FontAwesomeIcons.bullhorn, color: AppColors.iconcolor,size: 32,),
+                                      SizedBox(height: 6,),
+                                      Text("Events & \nAnnounces", 
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                        
+                                        ), )
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -340,45 +380,25 @@ class _HomepageState extends State<Homepage> {
                               lg: 3,
                               xs: 6,
                               md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                height: 80,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(FontAwesomeIcons.angellist, color: AppColors.iconcolor,size: 35,),
-                                    SizedBox(width: 14,),
-                                    Text("Goverment\nSchemes", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
-                                  ],
-                                ),
-                              ),
-                            ),
-                            ResponsiveGridCol(
-                              lg: 3,
-                              xs: 6,
-                              md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                height: 80,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(CupertinoIcons.exclamationmark_circle, color: AppColors.iconcolor,size: 35,),
-                                    SizedBox(width: 14,),
-                                    Text("Record \nComplaint", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
-                                  ],
+                              child: InkWell(
+                                onTap: () => Navigator.pushNamed(context, "/devdashboard"),
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                  height: 80,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(FontAwesomeIcons.chartColumn, color: AppColors.iconcolor,size: 35,),
+                                      SizedBox(width: 14,),
+                                      Text("Development\nDashboard", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -386,22 +406,77 @@ class _HomepageState extends State<Homepage> {
                               lg: 3,
                               xs: 6,
                               md: 4,
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                height: 80,
-                                alignment: Alignment(0, 0),
-                                decoration: BoxDecoration(
-                                  color: AppColors.lightGray,
-                                  borderRadius: BorderRadius.circular(8)
+                              child: InkWell(
+                                onTap: () => Navigator.pushNamed(context, "/govtschemepage"),
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                  height: 80,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(FontAwesomeIcons.angellist, color: AppColors.iconcolor,size: 35,),
+                                      SizedBox(width: 14,),
+                                      Text("Goverment\nSchemes", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
+                                    ],
+                                  ),
                                 ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(CupertinoIcons.location_solid, color: AppColors.iconcolor,size: 35,),
-                                    SizedBox(width: 14,),
-                                    Text("GeoMap\nSupport", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
-                                  ],
+                              ),
+                            ),
+                            ResponsiveGridCol(
+                              lg: 3,
+                              xs: 6,
+                              md: 4,
+                              child: InkWell(
+                                onTap: () => Navigator.pushNamed(context, "/commiteelist"),
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                  height: 80,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(CupertinoIcons.exclamationmark_circle, color: AppColors.iconcolor,size: 35,),
+                                      SizedBox(width: 14,),
+                                      Text("Commitee \nList", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            ResponsiveGridCol(
+                              lg: 3,
+                              xs: 6,
+                              md: 4,
+                              child: InkWell(
+                                onTap: () => Navigator.pushNamed(context, "/geomapservice"),
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                  height: 80,
+                                  alignment: Alignment(0, 0),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.lightGray,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(CupertinoIcons.location_solid, color: AppColors.iconcolor,size: 35,),
+                                      SizedBox(width: 14,),
+                                      Text("GeoMap\nSupport", style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.1,)
+                                    ],
+                                  ),
                                 ),
                               ),
                             )
