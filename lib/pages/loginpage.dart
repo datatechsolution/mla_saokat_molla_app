@@ -168,12 +168,37 @@ class _LoginPageState extends State<LoginPage> {
 
                           ),
                           SizedBox(height: 24,)
+                          ,Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                    const Text(
+                      'Don\'t have an account? ',
+                      style: TextStyle(fontSize: 16),
+                    ),
+                    const SizedBox(width: 8),
+                    GestureDetector(
+                      onTap: () {
+                        // Navigate to login page
+                        Navigator.pushReplacementNamed(context, '/reg');
+                      },
+                      child: const Text(
+                        'Register',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.blue,
+                        ),
+                      )
+                    ),
+                  ],
+                            )
                   ],
                 ),
+
               ),
             ),
             Positioned(
-              bottom: 8,
+              bottom: 0,
               left: (MediaQuery.of(context).size.width/2)-14,
               child: Center(
                 child: InkWell(

@@ -1,4 +1,4 @@
-package com.example.mla
+package com.datatechsolution.mlasaokatmolla
 
 import io.flutter.embedding.android.FlutterActivity
 

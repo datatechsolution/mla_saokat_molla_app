@@ -8,6 +8,7 @@ import 'package:mla/pages/complaintpage.dart';
 import 'package:mla/pages/connectpage.dart';
 import 'package:mla/pages/dashboard.dart';
 import 'package:mla/pages/devdashboardpage.dart';
+import 'package:mla/pages/faqpage.dart';
 import 'package:mla/pages/feedpage.dart';
 import 'package:mla/pages/geomapservicepage.dart';
 import 'package:mla/pages/govtschemepage.dart';
@@ -15,7 +16,9 @@ import 'package:mla/pages/issuetrackerpage.dart';
 import 'package:mla/pages/loginpage.dart';
 import 'package:mla/pages/mla_calendarpage.dart';
 import 'package:mla/pages/peoplevoicepage.dart';
+import 'package:mla/pages/register.dart';
 import 'package:mla/pages/splashpage.dart';
+import 'package:mla/pages/taskpage.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +37,7 @@ class MyApp extends StatelessWidget {
         appBarTheme: AppBarTheme( backgroundColor: AppColors.appbarcolor),
         
       ),
-      initialRoute: "/splash",
+      initialRoute: "/reg",
       routes: {
         '/': (context) => Dashboard(),
         '/mla_calendar': (context) => MlaCalendarpage(),
@@ -43,6 +46,8 @@ class MyApp extends StatelessWidget {
         '/issuetracker': (context) => IssueTrackerPage(),
         '/areagallary': (context) => Areagallarypage(),
         '/login': (context) => LoginPage(),
+        '/reg': (context) => RegisterPage(),
+        '/faq': (context) => FAQpage(),
         '/peoplevoice': (context) => VoiceOfpeoplePage(),
         '/feedpage': (context) => FeedPage(),
         '/announcementpage': (context) => Announcementpage(),
@@ -50,6 +55,7 @@ class MyApp extends StatelessWidget {
         '/devdashboard': (context) => DevDashboardPage(),
         '/govtschemepage': (context) => Govtschemepage(),
         '/geomapservice': (context) => GeoMapServicepage(),
+        '/taskpage': (context) => TaskPage(),
         '/aboutmla': (context) => Aboutmlapage(),
         '/commiteelist': (context) => Commiteedetailspage(),
       },

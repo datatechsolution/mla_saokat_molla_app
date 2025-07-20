@@ -69,7 +69,7 @@ class _AnnouncementpageState extends State<Announcementpage> {
               padding: const EdgeInsets.all(8),
               color: Colors.black54,
               child: Text(
-                item.caption,
+                item.title,
                 style: const TextStyle(color: Colors.white),
                 textAlign: TextAlign.center,
               ),

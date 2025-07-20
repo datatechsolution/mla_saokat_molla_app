@@ -22,7 +22,6 @@ class _DevDashboardPageState extends State<DevDashboardPage> {
     if (!mounted) return;
 
     if (isLoggedIn) {
-      Navigator.pushReplacementNamed(context, '/');
     } else {
       Navigator.pushReplacementNamed(context, '/login');
     }
@@ -33,6 +32,9 @@ class _DevDashboardPageState extends State<DevDashboardPage> {
     return Scaffold(
       appBar: AppBar(
         
+      ),
+      body: Center(
+        child: Text("Coming Soon"),
       ),
     );
   }

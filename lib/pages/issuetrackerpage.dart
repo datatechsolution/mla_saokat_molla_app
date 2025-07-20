@@ -92,7 +92,7 @@ class _IssueTrackerPageState extends State<IssueTrackerPage> {
                     height: 200,
                     repeat: true,
                   ))
-          : ListView.builder(
+          : complaints.length >0? ListView.builder(
               itemCount: complaints.length,
               itemBuilder: (context, index) {
                 final complaint = complaints[index];
@@ -117,6 +117,10 @@ class _IssueTrackerPageState extends State<IssueTrackerPage> {
                   ),
                 );
               },
+            ):Container(
+              child: Center(
+                child: Text("No Issues or Complaints yet"),
+              ),
             )
     );
 }}

@@ -4,7 +4,7 @@ class Event {
   final String description;
   final String eventDate;
   final String place;
-  final int expectedAudience;
+  final String expectedAudience;
   final String? image;
 
   Event({

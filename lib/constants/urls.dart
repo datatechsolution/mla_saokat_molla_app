@@ -1,6 +1,7 @@
 
 class Appurls {
   static const String loginurl  = "https://saokatmolla.pythonanywhere.com/api/token/";
+  static const String registerurl  = "https://saokatmolla.pythonanywhere.com/api/accounts/register/";
   static const String refreshtokenurl  = "https://saokatmolla.pythonanywhere.com/api/token/refresh/";
   static const String profileurl  = "https://saokatmolla.pythonanywhere.com/api/profile";
   static const String complaintsurl = "https://saokatmolla.pythonanywhere.com/api/submit-complaint/";
@@ -11,7 +12,7 @@ class Appurls {
   static const String eventannouncement = "https://saokatmolla.pythonanywhere.com/api/events-announcements/";
   static const String aboutmla = "https://saokatmolla.pythonanywhere.com/api/aboutmla";
   static const String host = "https://saokatmolla.pythonanywhere.com";
-  static const String whatsappphone ="919775414426";
+  static const String whatsappphone ="919083408010";
 
   static const String getblocks = "https://saokatmolla.pythonanywhere.com/api/accounts/blocks/";
   static const String getgps = "https://saokatmolla.pythonanywhere.com/api/accounts/gps/";

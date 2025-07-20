@@ -112,14 +112,14 @@ class _ProfilePageState extends State<ProfilePage> {
       backgroundColor: Colors.grey[100],
       appBar: AppBar(
         title: const Text('Profile'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.blueAccent,
       ),
       body: Column(
         children: [
           const SizedBox(height: 20),
           const CircleAvatar(
             radius: 50,
-            backgroundImage: AssetImage('assets/profile.png'), // Make sure to add this in pubspec.yaml
+            backgroundImage: AssetImage('assets/images/profile.png'), // Make sure to add this in pubspec.yaml
           ),
           const SizedBox(height: 10),
           Text(
@@ -135,12 +135,12 @@ class _ProfilePageState extends State<ProfilePage> {
                 _buildTile(
                   icon: Icons.task_alt,
                   title: 'My Tasks',
-                  onTap: () => Navigator.pushNamed(context, '/tasks'),
+                  onTap: () => Navigator.pushNamed(context, '/taskpage'),
                 ),
                 _buildTile(
                   icon: Icons.report_problem,
                   title: 'My Issues',
-                  onTap: () => Navigator.pushNamed(context, '/issues'),
+                  onTap: () => Navigator.pushNamed(context, '/issuetracker'),
                 ),
                 _buildTile(
                   icon: Icons.help_outline,
