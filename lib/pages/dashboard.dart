@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:mla/constants/colors.dart';
-import 'package:mla/pages/complaintpage.dart';
-import 'package:mla/pages/connectpage.dart';
-import 'package:mla/pages/feedpage.dart';
-import 'package:mla/pages/homepage.dart';
-import 'package:mla/pages/profilepage.dart';
-import 'package:mla/pages/taskpage.dart';
+import 'package:sarasari_saokat/constants/colors.dart';
+import 'package:sarasari_saokat/pages/complaintpage.dart';
+import 'package:sarasari_saokat/pages/connectpage.dart';
+import 'package:sarasari_saokat/pages/feedpage.dart';
+import 'package:sarasari_saokat/pages/homepage.dart';
+import 'package:sarasari_saokat/pages/profilepage.dart';
+import 'package:sarasari_saokat/pages/taskpage.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});

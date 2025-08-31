@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mla/constants/urls.dart';
-import 'package:mla/models/govtscheme.dart';
+import 'package:sarasari_saokat/constants/urls.dart';
+import 'package:sarasari_saokat/models/govtscheme.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 

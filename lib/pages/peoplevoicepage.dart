@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:mla/constants/urls.dart';
+import 'package:sarasari_saokat/constants/urls.dart';
 import 'dart:convert';
 
-import 'package:mla/models/voiceofpeoplemodel.dart';
-import 'package:mla/pages/voicepreviewpage.dart';
+import 'package:sarasari_saokat/models/voiceofpeoplemodel.dart';
+import 'package:sarasari_saokat/pages/voicepreviewpage.dart';
 
 class VoiceOfpeoplePage extends StatefulWidget {
   const VoiceOfpeoplePage({super.key});

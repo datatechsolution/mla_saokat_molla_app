@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:mla/constants/urls.dart';
+import 'package:sarasari_saokat/constants/urls.dart';
 import 'dart:convert';
 
-import 'package:mla/models/areagallerymodel.dart';
+import 'package:sarasari_saokat/models/areagallerymodel.dart';
 
 class Areagallarypage extends StatefulWidget {
   const Areagallarypage({super.key});

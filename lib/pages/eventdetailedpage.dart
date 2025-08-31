@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mla/models/events.dart';
+import 'package:sarasari_saokat/models/events.dart';
 
 
 class EventDetailPage extends StatelessWidget {

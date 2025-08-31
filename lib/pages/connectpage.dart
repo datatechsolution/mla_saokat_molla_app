@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:mla/utils/customfun.dart';
+import 'package:sarasari_saokat/utils/customfun.dart';
 
 class ConnectPage extends StatefulWidget {
   const ConnectPage({super.key});

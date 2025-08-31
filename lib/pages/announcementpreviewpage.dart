@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flick_video_player/flick_video_player.dart';
 import 'package:video_player/video_player.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
-import 'package:mla/models/announcementmodel.dart';
+import 'package:sarasari_saokat/models/announcementmodel.dart';
 
 
 class EventPreviewPage extends StatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flick_video_player/flick_video_player.dart';
-import 'package:mla/models/voiceofpeoplemodel.dart';
+import 'package:sarasari_saokat/models/voiceofpeoplemodel.dart';
 import 'package:video_player/video_player.dart';
 
 class VoicePreviewPage extends StatefulWidget {

@@ -3,7 +3,8 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
-import 'package:mla/constants/urls.dart';
+import 'package:sarasari_saokat/constants/urls.dart';
+
 
 class Aboutmlapage extends StatefulWidget {
   const Aboutmlapage({super.key});

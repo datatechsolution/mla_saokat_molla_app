@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mla/models/complaints.dart';
+import 'package:sarasari_saokat/models/complaints.dart';
 
 class ComplaintDetailPage extends StatelessWidget {
   final ComplaintModel complaint;

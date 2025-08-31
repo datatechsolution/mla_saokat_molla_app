@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:mla/constants/urls.dart';
-import 'package:mla/models/announcementmodel.dart';
-import 'package:mla/pages/announcementpreviewpage.dart';
+import 'package:sarasari_saokat/constants/urls.dart';
+import 'package:sarasari_saokat/models/announcementmodel.dart';
+import 'package:sarasari_saokat/pages/announcementpreviewpage.dart';
 
 class Announcementpage extends StatefulWidget {
   const Announcementpage({super.key});

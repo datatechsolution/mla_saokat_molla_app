@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:mla/utils/profilecheck.dart';
+import 'package:sarasari_saokat/utils/profilecheck.dart';
 import 'package:responsive_grid/responsive_grid.dart';
 import 'package:standard_searchbar/new/standard_search_anchor.dart';
 import 'package:standard_searchbar/new/standard_suggestion.dart';
 import 'package:standard_searchbar/new/standard_suggestions.dart';
-import 'package:mla/constants/colors.dart';
+import 'package:sarasari_saokat/constants/colors.dart';
 
 import 'package:standard_searchbar/new/standard_search_bar.dart';
 class Homepage extends StatefulWidget {

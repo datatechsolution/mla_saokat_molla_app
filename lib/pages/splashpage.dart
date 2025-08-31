@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:mla/utils/logincheck.dart';
+import 'package:sarasari_saokat/utils/logincheck.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});

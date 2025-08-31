@@ -48,8 +48,8 @@ android {
         applicationId = "com.datatechsolution.mlasaokatmolla"
         minSdk = 21
         targetSdk = flutter.targetSdkVersion
-        versionCode = 3
-        versionName =  "1.0.2"
+        versionCode = 4
+        versionName =  "1.0.3"
     }
 
     buildTypes {

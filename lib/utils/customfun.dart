@@ -1,4 +1,4 @@
-import 'package:mla/constants/urls.dart';
+import 'package:sarasari_saokat/constants/urls.dart';
 import 'package:whatsapp_unilink/whatsapp_unilink.dart';
 import 'package:url_launcher/url_launcher.dart';
 

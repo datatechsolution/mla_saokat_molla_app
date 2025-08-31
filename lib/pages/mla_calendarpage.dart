@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:mla/models/events.dart';
+import 'package:sarasari_saokat/models/events.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
-import 'package:mla/pages/eventdetailedpage.dart';
+import 'package:sarasari_saokat/pages/eventdetailedpage.dart';
 
 class MlaCalendarpage extends StatefulWidget {
   const MlaCalendarpage({super.key});
