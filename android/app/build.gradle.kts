@@ -4,8 +4,22 @@ import java.io.FileInputStream
 plugins {
     id("com.android.application")
     id("kotlin-android")
+    
     // This must be applied AFTER the Android and Kotlin plugins
     id("dev.flutter.flutter-gradle-plugin")
+}
+dependencies {
+  // Import the Firebase BoM
+  implementation(platform("com.google.firebase:firebase-bom:33.16.0"))
+
+
+  // TODO: Add the dependencies for Firebase products you want to use
+  // When using the BoM, don't specify versions in Firebase dependencies
+  implementation("com.google.firebase:firebase-analytics")
+
+
+  // Add the dependencies for any other desired Firebase products
+  // https://firebase.google.com/docs/android/setup#available-libraries
 }
 
 // ✅ Load keystore properties
@@ -32,10 +46,10 @@ android {
 
     defaultConfig {
         applicationId = "com.datatechsolution.mlasaokatmolla"
-        minSdk = flutter.minSdkVersion
+        minSdk = 21
         targetSdk = flutter.targetSdkVersion
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        versionCode = 3
+        versionName =  "1.0.2"
     }
 
     buildTypes {

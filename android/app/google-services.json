@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "853793082616",
+    "project_id": "sarasari-saokat",
+    "storage_bucket": "sarasari-saokat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:853793082616:android:833345fae53d7e159fff0d",
+        "android_client_info": {
+          "package_name": "com.datatechsolution.mlasaokatmolla"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXnnVEzYoXA8xRceZPw_7gordT94Ub6BY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

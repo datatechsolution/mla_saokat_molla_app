@@ -33,6 +33,7 @@ class _AddTaskPageState extends State<AddTaskPage> {
   final headName = TextEditingController();
   final mobile = TextEditingController();
   final aadhaar = TextEditingController();
+  final voter = TextEditingController();
   final guardian = TextEditingController();
   final remarks = TextEditingController();
   final laxmi = TextEditingController();
@@ -106,6 +107,7 @@ class _AddTaskPageState extends State<AddTaskPage> {
     final nameController = TextEditingController();
     final ageController = TextEditingController();
     final aadharController = TextEditingController();
+    final voterController = TextEditingController();
     String relation = 'Father';
 
     showModalBottomSheet(
@@ -123,6 +125,8 @@ class _AddTaskPageState extends State<AddTaskPage> {
               SizedBox(height: 8,),
               TextField(controller: aadharController, decoration: const InputDecoration(labelText: 'Aadhar No',border: OutlineInputBorder())),
               SizedBox(height: 8,),
+              TextField(controller: voterController, decoration: const InputDecoration(labelText: 'Voter No',border: OutlineInputBorder())),
+              SizedBox(height: 8,),
               DropdownButtonFormField<String>(
                 value: relation,
                 decoration: const InputDecoration(labelText: 'Relation',border: OutlineInputBorder()),
@@ -133,6 +137,10 @@ class _AddTaskPageState extends State<AddTaskPage> {
               ),
               const SizedBox(height: 10),
               ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  padding: EdgeInsets.symmetric(horizontal: 87, vertical: 2),
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white),
                 onPressed: () {
                   if (nameController.text.trim().isNotEmpty) {
                     setState(() => familyMembers.add({
@@ -140,6 +148,7 @@ class _AddTaskPageState extends State<AddTaskPage> {
                           'age': (int.tryParse(ageController.text.trim()) ?? 0).toString(),
                           'relation': relation,
                           'aadhar': aadharController.text.trim(),
+                          'voter': voterController.text.trim(),
                         }));
                     Navigator.pop(context);
                   }
@@ -171,6 +180,7 @@ class _AddTaskPageState extends State<AddTaskPage> {
     request.fields['head_name'] = headName.text;
     request.fields['mobile_no'] = mobile.text;
     request.fields['aadhaar_no'] = aadhaar.text;
+    request.fields['voter_no'] = voter.text;
     request.fields['guardian_name'] = guardian.text;
     request.fields['awas_plus'] = awasStatus!;
     request.fields['laxmi'] = laxmi.text;
@@ -290,6 +300,8 @@ class _AddTaskPageState extends State<AddTaskPage> {
                 TextFormField(controller: mobile, keyboardType: TextInputType.phone, decoration: const InputDecoration(labelText: "Mobile No", border: OutlineInputBorder()), validator: (v) => v!.isEmpty ? "Required" : null),
                 SizedBox(height: 8,),
                 TextFormField(controller: aadhaar, decoration: const InputDecoration(labelText: "Aadhaar No",border: OutlineInputBorder()), validator: (v) => v!.isEmpty ? "Required" : null),
+                SizedBox(height: 8,),
+                TextFormField(controller: voter, decoration: const InputDecoration(labelText: "Voter No",border: OutlineInputBorder()), validator: (v) => v!.isEmpty ? "Required" : null),
                 SizedBox(height: 8,),
                 TextFormField(controller: guardian, decoration: const InputDecoration(labelText: "S/O, W/O, D/O",border: OutlineInputBorder()), validator: (v) => v!.isEmpty ? "Required" : null),
                 const SizedBox(height: 10),
